@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cozy Living Room - A-Frame</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+</head>
+<body>
+  <!--
+    الوحدات بالمتر. الأوضة: عرض 6م (x من -3 إلى 3)، عمق 6.5م (z من -5 إلى 1.5)، ارتفاع 2.8م.
+    حيط التلفزيون في الخلف (z = -5)، والباب في الحيط اللي وراك.
+    حركة: WASD + الماوس.
+  -->
+  <a-scene background="color: #D9E8F0">
+
+    <!-- الإضاءة -->
+    <a-light type="ambient" color="#FFF3E0" intensity="0.75"></a-light>
+    <a-light type="directional" color="#FFFFFF" intensity="0.45" position="2 4 2"></a-light>
+    <a-light type="point" color="#FFB86B" intensity="0.8" distance="5" decay="2" position="1.45 0.95 -1.375"></a-light>
+    <a-light type="point" color="#FFB86B" intensity="0.6" distance="4" decay="2" position="2.5 1.6 -4.5"></a-light>
+
+    <!-- الأرضية والسقف -->
+    <a-box position="0 -0.05 -1.75" width="6.2" height="0.1" depth="6.7" color="#B48A62"></a-box>
+    <a-box position="0 2.85 -1.75" width="6.2" height="0.1" depth="6.7" color="#F6F1E7"></a-box>
+
+    <!-- الحيطان -->
+    <a-box position="0 1.4 -5.05" width="6.2" height="2.8" depth="0.1" color="#9FB1A0"></a-box>
+    <a-box position="-3.05 1.4 -1.75" width="0.1" height="2.8" depth="6.5" color="#EDE4D3"></a-box>
+    <a-box position="3.05 1.4 -1.75" width="0.1" height="2.8" depth="6.5" color="#EDE4D3"></a-box>
+    <!-- حيط الباب (فتحة 1م × 2.1م) -->
+    <a-box position="-1.8 1.4 1.55" width="2.6" height="2.8" depth="0.1" color="#EDE4D3"></a-box>
+    <a-box position="1.8 1.4 1.55" width="2.6" height="2.8" depth="0.1" color="#EDE4D3"></a-box>
+    <a-box position="0 2.45 1.55" width="1" height="0.7" depth="0.1" color="#EDE4D3"></a-box>
+    <a-box position="0 1.05 1.47" width="1" height="2.1" depth="0.05" color="#8B5E3C"></a-box>
+    <a-sphere position="0.38 1.0 1.43" radius="0.03" color="#C9A24D"></a-sphere>
+
+    <!-- بلنثات (skirting) -->
+    <a-box position="0 0.05 -4.99" width="6" height="0.1" depth="0.02" color="#FFFFFF"></a-box>
+    <a-box position="-2.99 0.05 -1.75" width="0.02" height="0.1" depth="6.5" color="#FFFFFF"></a-box>
+    <a-box position="2.99 0.05 -1.75" width="0.02" height="0.1" depth="6.5" color="#FFFFFF"></a-box>
+
+    <!-- السجادة -->
+    <a-box position="0 0.01 -2.5" width="3.2" height="0.02" depth="2.4" color="#D8CCB6"></a-box>
+    <a-box position="0 0.012 -2.5" width="2.9" height="0.024" depth="2.1" color="#BFAE92"></a-box>
+
+    <!-- وحدة التلفزيون + التلفزيون (على حيط الخلف) -->
+    <a-entity id="tv-unit" position="0 0 -4.775">
+      <a-box position="-0.9 0.025 -0.18" width="0.05" height="0.05" depth="0.05" color="#4A3322"></a-box>
+      <a-box position="0.9 0.025 -0.18" width="0.05" height="0.05" depth="0.05" color="#4A3322"></a-box>
+      <a-box position="-0.9 0.025 0.18" width="0.05" height="0.05" depth="0.05" color="#4A3322"></a-box>
+      <a-box position="0.9 0.025 0.18" width="0.05" height="0.05" depth="0.05" color="#4A3322"></a-box>
+      <a-box position="0 0.25 0" width="2" height="0.4" depth="0.45" color="#8B5E3C"></a-box>
+      <a-box position="0 0.465 0" width="2.04" height="0.03" depth="0.47" color="#6F4A2F"></a-box>
+      <a-box position="-0.5 0.25 0.226" width="0.95" height="0.34" depth="0.01" color="#9C6B46"></a-box>
+      <a-box position="0.5 0.25 0.226" width="0.95" height="0.34" depth="0.01" color="#9C6B46"></a-box>
+      <a-box position="-0.08 0.27 0.235" width="0.02" height="0.12" depth="0.01" color="#2B2B2B"></a-box>
+      <a-box position="0.08 0.27 0.235" width="0.02" height="0.12" depth="0.01" color="#2B2B2B"></a-box>
+      <!-- التلفزيون 55 بوصة تقريبًا -->
+      <a-box position="0 0.49 0.02" width="0.5" height="0.02" depth="0.22" color="#1A1A1A"></a-box>
+      <a-box position="0 0.54 -0.075" width="0.06" height="0.1" depth="0.04" color="#1A1A1A"></a-box>
+      <a-box position="0 0.94 -0.075" width="1.25" height="0.72" depth="0.05" color="#151515"></a-box>
+      <a-plane position="0 0.94 -0.047" width="1.2" height="0.67" color="#0D1117" material="roughness: 0.2"></a-plane>
+      <!-- ديكور على الوحدة -->
+      <a-cylinder position="-0.8 0.59 0" radius="0.06" height="0.22" color="#E8E0D0"></a-cylinder>
+      <a-cylinder position="0.8 0.57 0" radius="0.07" height="0.18" color="#2F4858"></a-cylinder>
+    </a-entity>
+
+    <!-- الكنبة (3 مقاعد) بتبص ناحية التلفزيون -->
+    <a-entity id="sofa" position="0 0 -1.6">
+      <a-box position="-1.0 0.05 -0.38" width="0.08" height="0.1" depth="0.08" color="#4A3322"></a-box>
+      <a-box position="1.0 0.05 -0.38" width="0.08" height="0.1" depth="0.08" color="#4A3322"></a-box>
+      <a-box position="-1.0 0.05 0.38" width="0.08" height="0.1" depth="0.08" color="#4A3322"></a-box>
+      <a-box position="1.0 0.05 0.38" width="0.08" height="0.1" depth="0.08" color="#4A3322"></a-box>
+      <a-box position="0 0.25 0" width="2.2" height="0.3" depth="0.9" color="#5E7A80"></a-box>
+      <a-box position="-0.6 0.47 -0.1" width="0.6" height="0.14" depth="0.66" color="#6C8A91"></a-box>
+      <a-box position="0 0.47 -0.1" width="0.6" height="0.14" depth="0.66" color="#6C8A91"></a-box>
+      <a-box position="0.6 0.47 -0.1" width="0.6" height="0.14" depth="0.66" color="#6C8A91"></a-box>
+      <a-box position="0 0.65 0.34" width="2.2" height="0.5" depth="0.22" color="#5E7A80"></a-box>
+      <a-box position="-0.6 0.74 0.12" width="0.58" height="0.4" depth="0.14" rotation="10 0 0" color="#6C8A91"></a-box>
+      <a-box position="0 0.74 0.12" width="0.58" height="0.4" depth="0.14" rotation="10 0 0" color="#6C8A91"></a-box>
+      <a-box position="0.6 0.74 0.12" width="0.58" height="0.4" depth="0.14" rotation="10 0 0" color="#6C8A91"></a-box>
+      <a-box position="-1.0 0.55 0" width="0.2" height="0.3" depth="0.9" color="#557176"></a-box>
+      <a-box position="1.0 0.55 0" width="0.2" height="0.3" depth="0.9" color="#557176"></a-box>
+      <!-- مخدات -->
+      <a-box position="-0.78 0.72 0.0" width="0.38" height="0.38" depth="0.12" rotation="10 0 15" color="#D9A441"></a-box>
+      <a-box position="0.78 0.72 0.0" width="0.38" height="0.38" depth="0.12" rotation="10 0 -15" color="#C2674A"></a-box>
+    </a-entity>
+
+    <!-- السايد تيبل (ضهرهم متساوي مع ضهر الكنبة) -->
+    <a-entity id="side-table-left" position="-1.45 0 -1.375">
+      <a-box position="0 0.52 0" width="0.45" height="0.04" depth="0.45" color="#8B5E3C"></a-box>
+      <a-box position="0 0.15 0" width="0.4" height="0.02" depth="0.4" color="#6F4A2F"></a-box>
+      <a-box position="-0.2 0.25 -0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <a-box position="0.2 0.25 -0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <a-box position="-0.2 0.25 0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <a-box position="0.2 0.25 0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <!-- نبتة صغيرة -->
+      <a-cylinder position="0 0.59 0" radius="0.07" height="0.1" color="#C9B79C"></a-cylinder>
+      <a-sphere position="0 0.7 0" radius="0.1" color="#5F8F4E"></a-sphere>
+    </a-entity>
+
+    <a-entity id="side-table-right" position="1.45 0 -1.375">
+      <a-box position="0 0.52 0" width="0.45" height="0.04" depth="0.45" color="#8B5E3C"></a-box>
+      <a-box position="0 0.15 0" width="0.4" height="0.02" depth="0.4" color="#6F4A2F"></a-box>
+      <a-box position="-0.2 0.25 -0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <a-box position="0.2 0.25 -0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <a-box position="-0.2 0.25 0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <a-box position="0.2 0.25 0.2" width="0.04" height="0.5" depth="0.04" color="#6F4A2F"></a-box>
+      <!-- أباجورة -->
+      <a-cylinder position="0 0.56 0" radius="0.1" height="0.04" color="#2B2B2B"></a-cylinder>
+      <a-cylinder position="0 0.68 0" radius="0.015" height="0.28" color="#2B2B2B"></a-cylinder>
+      <a-cylinder position="0 0.92 0" radius-top="0.1" radius-bottom="0.16" height="0.2" color="#F3DDB0" material="emissive: #F3DDB0; emissiveIntensity: 0.5"></a-cylinder>
+    </a-entity>
+
+    <!-- الترابيزة في النص قدام الكنبة -->
+    <a-entity id="coffee-table" position="0 0 -2.8">
+      <a-box position="0 0.40 0" width="1.2" height="0.04" depth="0.6" color="#8B5E3C"></a-box>
+      <a-box position="0 0.12 0" width="1.0" height="0.02" depth="0.46" color="#6F4A2F"></a-box>
+      <a-box position="-0.54 0.19 -0.24" width="0.05" height="0.38" depth="0.05" color="#6F4A2F"></a-box>
+      <a-box position="0.54 0.19 -0.24" width="0.05" height="0.38" depth="0.05" color="#6F4A2F"></a-box>
+      <a-box position="-0.54 0.19 0.24" width="0.05" height="0.38" depth="0.05" color="#6F4A2F"></a-box>
+      <a-box position="0.54 0.19 0.24" width="0.05" height="0.38" depth="0.05" color="#6F4A2F"></a-box>
+      <!-- كتب، نبتة، مج -->
+      <a-box position="-0.35 0.44 0" width="0.3" height="0.04" depth="0.22" color="#2F4858"></a-box>
+      <a-box position="-0.35 0.475 0" width="0.26" height="0.03" depth="0.2" rotation="0 10 0" color="#D9A441"></a-box>
+      <a-cylinder position="0 0.47 0" radius="0.06" height="0.1" color="#C2674A"></a-cylinder>
+      <a-sphere position="0 0.57 0" radius="0.08" color="#5F8F4E"></a-sphere>
+      <a-cylinder position="0.38 0.465 0.05" radius="0.04" height="0.09" color="#FFFFFF"></a-cylinder>
+    </a-entity>
+
+    <!-- الكرسي (أرمتشير) على الشمال، متجه ناحية الترابيزة -->
+    <a-entity id="armchair" position="-1.95 0 -2.8" rotation="0 -90 0">
+      <a-box position="-0.36 0.05 -0.36" width="0.06" height="0.1" depth="0.06" color="#5A3E2B"></a-box>
+      <a-box position="0.36 0.05 -0.36" width="0.06" height="0.1" depth="0.06" color="#5A3E2B"></a-box>
+      <a-box position="-0.36 0.05 0.36" width="0.06" height="0.1" depth="0.06" color="#5A3E2B"></a-box>
+      <a-box position="0.36 0.05 0.36" width="0.06" height="0.1" depth="0.06" color="#5A3E2B"></a-box>
+      <a-box position="0 0.25 0" width="0.85" height="0.3" depth="0.85" color="#C2674A"></a-box>
+      <a-box position="0 0.46 -0.08" width="0.55" height="0.12" depth="0.62" color="#CF7A5D"></a-box>
+      <a-box position="0 0.65 0.335" width="0.85" height="0.5" depth="0.18" color="#C2674A"></a-box>
+      <a-box position="0 0.73 0.17" width="0.55" height="0.38" depth="0.12" rotation="10 0 0" color="#CF7A5D"></a-box>
+      <a-box position="-0.35 0.55 0" width="0.15" height="0.3" depth="0.85" color="#B55D41"></a-box>
+      <a-box position="0.35 0.55 0" width="0.15" height="0.3" depth="0.85" color="#B55D41"></a-box>
+    </a-entity>
+
+    <!-- نبتة كبيرة على شمال وحدة التلفزيون -->
+    <a-entity id="plant" position="-1.8 0 -4.6">
+      <a-cylinder position="0 0.175" radius="0.17" height="0.35" color="#C9B79C"></a-cylinder>
+      <a-cylinder position="0 0.65" radius="0.02" height="0.6" color="#6F4A2F"></a-cylinder>
+      <a-sphere position="0 1.0 0" radius="0.3" color="#5F8F4E"></a-sphere>
+      <a-sphere position="0.2 0.8 0.05" radius="0.22" color="#4E7D41"></a-sphere>
+      <a-sphere position="-0.2 0.85 -0.05" radius="0.22" color="#6FA05A"></a-sphere>
+    </a-entity>
+
+    <!-- أباجورة أرضية على يمين وحدة التلفزيون -->
+    <a-entity id="floor-lamp" position="2.5 0 -4.6">
+      <a-cylinder position="0 0.015 0" radius="0.15" height="0.03" color="#2B2B2B"></a-cylinder>
+      <a-cylinder position="0 0.78 0" radius="0.012" height="1.5" color="#2B2B2B"></a-cylinder>
+      <a-cylinder position="0 1.65 0" radius-top="0.15" radius-bottom="0.22" height="0.3" color="#F3DDB0" material="emissive: #F3DDB0; emissiveIntensity: 0.5"></a-cylinder>
+    </a-entity>
+
+    <!-- الشباك على الحيط اليمين + ستارة -->
+    <a-box position="2.97 1.5 -2.6" width="0.06" height="1.5" depth="1.9" color="#F5F1E8"></a-box>
+    <a-box position="2.95 1.5 -2.6" width="0.02" height="1.3" depth="1.7" color="#BFE3F2" material="emissive: #9FD3EA; emissiveIntensity: 0.6"></a-box>
+    <a-box position="2.935 1.5 -2.6" width="0.03" height="1.3" depth="0.04" color="#F5F1E8"></a-box>
+    <a-box position="2.935 1.5 -2.6" width="0.03" height="0.04" depth="1.7" color="#F5F1E8"></a-box>
+    <a-cylinder position="2.9 2.65 -2.6" radius="0.015" height="2.4" rotation="90 0 0" color="#2B2B2B"></a-cylinder>
+    <a-box position="2.9 1.4 -3.85" width="0.08" height="2.5" depth="0.55" color="#D8C7A8"></a-box>
+    <a-box position="2.9 1.4 -1.35" width="0.08" height="2.5" depth="0.55" color="#D8C7A8"></a-box>
+
+    <!-- 3 براويز على الحيط الشمال -->
+    <a-box position="-2.98 1.55 -3.5" width="0.04" height="0.5" depth="0.4" color="#3B2F2A"></a-box>
+    <a-box position="-2.955 1.55 -3.5" width="0.02" height="0.4" depth="0.3" color="#D9A441"></a-box>
+    <a-box position="-2.98 1.55 -2.8" width="0.04" height="0.7" depth="0.5" color="#3B2F2A"></a-box>
+    <a-box position="-2.955 1.55 -2.8" width="0.02" height="0.6" depth="0.4" color="#5E7A80"></a-box>
+    <a-box position="-2.98 1.55 -2.1" width="0.04" height="0.5" depth="0.4" color="#3B2F2A"></a-box>
+    <a-box position="-2.955 1.55 -2.1" width="0.02" height="0.4" depth="0.3" color="#C2674A"></a-box>
+
+    <!-- الكاميرا: داخل الأوضة بتبص ناحية التلفزيون -->
+    <a-camera position="0 1.6 0.6" look-controls wasd-controls="acceleration: 18"></a-camera>
+  </a-scene>
+</body>
+</html>
